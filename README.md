@@ -1,28 +1,28 @@
 # Playwright E2E Test Automation Framework
 
-A comprehensive end-to-end testing framework built with [Playwright](https://playwright.dev) and TypeScript for cross-browser test automation.
+A comprehensive end-to-end testing framework built with Playwright and TypeScript for cross-browser test automation.
 
-## 🎯 Overview
+## Overview
 
 This project provides a scalable, maintainable Playwright testing framework with:
-- **Multi-browser support**: Chromium, Firefox, WebKit
-- **TypeScript**: Full type safety and IDE support
-- **Modular structure**: Page Objects, Helpers, and test organization
-- **CI/CD ready**: GitHub Actions workflow included
-- **Test reporting**: HTML reports and debugging tools
+- Multi-browser support: Chromium, Firefox, WebKit
+- TypeScript support for strong typing and editor assistance
+- Organized test structure for API, E2E, functional, and device scenarios
+- GitHub Actions support for CI execution
+- HTML reporting and debug tooling
 
-## 📋 Prerequisites
+## Prerequisites
 
-- **Node.js**: v18 or higher
-- **npm**: v7 or higher
-- **Git**: For version control
+- Node.js 18 or higher
+- npm 7 or higher
+- Git
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/nagakchalavadi-droid/playwright-e2e-tests.git
-cd playwright-e2e-tests
+git clone https://github.com/nagakchalavadi-droid/playwright-e2e-r-n.git
+cd playwright-e2e-r-n
 ```
 
 ### 2. Install dependencies
@@ -40,156 +40,82 @@ npx playwright install
 npm test
 ```
 
-## 📂 Project Structure
+## Project Structure
 
-```
+```text
 playwright-e2e-r-n/
 ├── .github/
-│   └── workflows/           # GitHub Actions CI/CD
+│   └── workflows/           # GitHub Actions workflow
+├── resources/               # Test resources and fixtures
 ├── tests/
-│   ├── api/                 # API testing specs
-│   ├── e2e/                 # End-to-end test specs
-│   ├── functional/          # Functional test specs
-│   ├── demo/                # Demo/sample tests
+│   ├── api/                 # API tests
+│   ├── demo/                # Demo tests
 │   ├── devices/             # Device-specific tests
+│   ├── e2e/                 # End-to-end tests
+│   ├── functional/          # Functional tests
+│   ├── helpers/             # Utilities and helpers
 │   ├── page-objects/        # Page Object Models
-│   ├── helpers/             # Test utilities & helpers
-│   └── example.spec.ts      # Example test file
-├── tests-examples/          # Additional example tests
+│   └── example.spec.ts      # Starter example
+├── tests-examples/          # Optional sample tests
 ├── vscode/
-│   └── data/                # Debug & report outputs
-├── resources/               # Test resources & fixtures
+│   └── data/                # Debug and report outputs
+├── package.json             # npm metadata and scripts
 ├── playwright.config.ts     # Playwright configuration
-├── package.json             # Project dependencies
-└── README.md                # This file
+└── README.md                # Project guide
 ```
 
-## 🧪 Available Scripts
+## Available Scripts
 
 | Script | Description |
-|--------|-------------|
+|---|---|
 | `npm test` | Run all tests |
-| `npm run test:ui` | Run tests in UI mode (interactive) |
-| `npm run test:headed` | Run tests with browser visible |
+| `npm run test:ui` | Run tests in UI mode |
+| `npm run test:headed` | Run tests in headed mode |
 | `npm run test:debug` | Run tests in debug mode |
-| `npm run test:chromium` | Run tests on Chromium only |
-| `npm run test:firefox` | Run tests on Firefox only |
-| `npm run test:webkit` | Run tests on WebKit only |
+| `npm run test:chromium` | Run Chromium only |
+| `npm run test:firefox` | Run Firefox only |
+| `npm run test:webkit` | Run WebKit only |
 | `npm run test:api` | Run API tests only |
 | `npm run test:e2e` | Run E2E tests only |
-| `npm run codegen` | Launch Playwright Codegen |
-| `npm run report` | Open test report |
-| `npm run lint` | Run ESLint on TypeScript files |
+| `npm run codegen` | Start Playwright code generator |
+| `npm run report` | Open the HTML report |
 
-## 🔧 Configuration
+## Configuration
 
-### Playwright Config
-Edit `playwright.config.ts` to customize:
-- Base URL for your application
-- Timeout settings
-- Browser configurations
-- Test reporting options
-- Parallel execution settings
+Main configuration lives in `playwright.config.ts`.
 
-Example:
-```typescript
-export default defineConfig({
-  testDir: './tests',
-  fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
-  use: {
-    baseURL: 'http://localhost:3000',
-    trace: 'on-first-retry',
-  },
-});
-```
+You can customize:
+- `testDir`
+- retries and workers
+- reporter settings
+- `use.baseURL`
+- browser projects
 
-## 📝 Writing Tests
+## Example Test
 
-### Basic Test Example
 ```typescript
 import { test, expect } from '@playwright/test';
 
-test('example test', async ({ page }) => {
-  await page.goto('https://example.com');
-  await expect(page).toHaveTitle(/Example/);
+test('homepage has title', async ({ page }) => {
+	await page.goto('https://example.com');
+	await expect(page).toHaveTitle(/Example/);
 });
 ```
 
-### Using Page Objects
-```typescript
-import { LoginPage } from './page-objects/LoginPage';
+## Reporting
 
-test('login with valid credentials', async ({ page }) => {
-  const loginPage = new LoginPage(page);
-  await loginPage.navigateTo();
-  await loginPage.login('user@example.com', 'password');
-  await expect(loginPage.successMessage).toBeVisible();
-});
-```
+After running tests, open the report with:
 
-## 🐛 Debugging
-
-### UI Mode (Recommended)
-```bash
-npm run test:ui
-```
-Interactive test debugging with step-by-step execution.
-
-### Debug Mode
-```bash
-npm run test:debug
-```
-Opens Playwright Inspector for granular control.
-
-### Trace Viewer
-```bash
-npx playwright show-trace <trace-file>
-```
-
-## 📊 Test Reports
-
-After test execution, view the HTML report:
 ```bash
 npm run report
 ```
 
-## 🔄 CI/CD Integration
+## CI
 
-GitHub Actions workflow is pre-configured in `.github/workflows/playwright.yml`. Tests run automatically on:
-- Push to main/dev branches
-- Pull requests
+GitHub Actions workflow is available in `.github/workflows/playwright.yml`.
 
-## 🤝 Contributing
+## Author
 
-1. Create a feature branch: `git checkout -b feature/your-feature`
-2. Commit changes: `git commit -m 'Add feature'`
-3. Push branch: `git push origin feature/your-feature`
-4. Open a Pull Request
+Nagak Chalavadi  
+GitHub: https://github.com/nagakchalavadi-droid
 
-## 📚 Resources
-
-- [Playwright Documentation](https://playwright.dev)
-- [Playwright API Reference](https://playwright.dev/docs/api/class-playwright)
-- [Best Practices Guide](https://playwright.dev/docs/best-practices)
-- [Debugging Guide](https://playwright.dev/docs/debug)
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 👤 Author
-
-**Nagak Chalavadi**
-- GitHub: [@nagakchalavadi-droid](https://github.com/nagakchalavadi-droid)
-
-## 📞 Support
-
-For issues, questions, or contributions, please open an [issue](https://github.com/nagakchalavadi-droid/playwright-e2e-tests/issues) on GitHub.
-
----
-
-**Happy Testing! 🎭**

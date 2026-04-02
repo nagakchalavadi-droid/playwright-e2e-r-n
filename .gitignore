@@ -11,5 +11,10 @@ node_modules/
 /logs
 allure-results/
 test-results/
-examples.*
+tests-examples/
+example.*
 *.log
+vscode/data/debug/
+vscode/data/logs/
+vscode/data/playwright-report/
+vscode/data/playwright -report/
