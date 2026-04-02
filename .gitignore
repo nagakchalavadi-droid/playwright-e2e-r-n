@@ -14,7 +14,3 @@ test-results/
 tests-examples/
 example.*
 *.log
-vscode/data/debug/
-vscode/data/logs/
-vscode/data/playwright-report/
-vscode/data/playwright -report/
